@@ -1,0 +1,95 @@
+openapi: 3.0.0
+info:
+  title: Placement Portal API
+  version: 1.0
+  description: API documentation for Placement Portal Application
+
+servers:
+  - url: http://127.0.0.1:5000
+
+paths:
+
+  /api/auth/login:
+    post:
+      summary: Login user
+      requestBody:
+        required: true
+      responses:
+        '200':
+          description: Login successful
+
+  /api/auth/register:
+    post:
+      summary: Register student or company
+      responses:
+        '201':
+          description: User registered
+
+  /api/admin/dashboard:
+    get:
+      summary: Get admin statistics
+      responses:
+        '200':
+          description: Dashboard data
+
+  /api/admin/companies:
+    get:
+      summary: Get all companies
+      responses:
+        '200':
+          description: Company list
+
+  /api/admin/students:
+    get:
+      summary: Get all students
+      responses:
+        '200':
+          description: Student list
+
+  /api/admin/drives:
+    get:
+      summary: Get all drives
+      responses:
+        '200':
+          description: Drive list
+
+  /api/company/drives:
+    post:
+      summary: Create placement drive
+      responses:
+        '201':
+          description: Drive created
+
+  /api/company/drives/{id}/applicants:
+    get:
+      summary: Get applicants for drive
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+  /api/student/drives:
+    get:
+      summary: Get available placement drives
+      responses:
+        '200':
+          description: Drive list
+
+  /api/student/apply/{drive_id}:
+    post:
+      summary: Apply to placement drive
+      parameters:
+        - name: drive_id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+  /api/student/export_applications:
+    post:
+      summary: Export student applications as CSV
+      responses:
+        '200':
+          description: Export started
